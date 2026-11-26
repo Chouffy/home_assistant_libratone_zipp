@@ -302,6 +302,26 @@ async def test_bluetooth_playback_shows_as_playing(hass: HomeAssistant, fakes) -
     assert hass.states.get(eid).attributes.get("source") is None
 
 
+async def test_usb_source(hass: HomeAssistant, fakes) -> None:
+    """Real values from a Zipp playing a USB stick: mode 0x36, file path in 1538 (pushed per track)."""
+    zipp1 = await fakes("127.0.0.3", serial=ZIPP1, name="Zipp1")
+    zipp1.values[Cmd.SOURCE_STATE] = bytes.fromhex("3604000f717002")
+    zipp1.values[Cmd.USB_FILE] = "/storage/udisk0/ABBA/Abba Gold/01 Dancing Queen.flac"
+    await setup(hass, entry_for("127.0.0.3", "Zipp1", ZIPP1))
+    eid = "media_player.zipp1"
+    await wait_for(lambda: hass.states.get(eid).attributes.get("media_title") == "Dancing Queen")
+    attrs = hass.states.get(eid).attributes
+    assert (attrs["source"], attrs["media_album_name"], attrs["media_artist"]) == ("USB", "Abba Gold", "ABBA")
+
+    zipp1.notify(Cmd.USB_FILE, "/storage/udisk0/ABBA/Abba Gold/06 Super Trouper.flac")   # next track
+    await wait_for(lambda: hass.states.get(eid).attributes.get("media_title") == "Super Trouper")
+
+    zipp1.values[Cmd.USB_FILE] = ""
+    zipp1.notify(Cmd.USB_FILE, "")                                   # stick removed, mode byte stays 0x36
+    await wait_for(lambda: hass.states.get(eid).attributes.get("media_title") is None)
+    assert hass.states.get(eid).attributes.get("source") is None
+
+
 async def test_radio_favorite_source(hass: HomeAssistant, fakes) -> None:
     zipp1 = await fakes("127.0.0.3", serial=ZIPP1, name="Zipp1", player={
         "isFromChannel": True, "play_identity": "3", "play_title": "Radio Paradise",

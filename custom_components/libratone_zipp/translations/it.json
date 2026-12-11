@@ -109,5 +109,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "control_unresponsive": {
+      "title": "{name}: il controllo dell'altoparlante non risponde",
+      "description": "**{name}** ({host}) è in rete ma da più di 15 minuti non risponde sulla sua porta di controllo. Molto probabilmente il suo servizio di controllo si è bloccato: Spotify, AirPlay o DLNA potrebbero ancora funzionare, ma volume, stato e preferiti no, nemmeno nell'app Libratone.\n\nSpegni e riaccendi l'altoparlante (tieni premuto il pulsante di accensione). Se non reagisce, scollegalo e lascialo spegnere. Questo avviso scompare da solo quando l'altoparlante risponde di nuovo."
+    }
   }
 }

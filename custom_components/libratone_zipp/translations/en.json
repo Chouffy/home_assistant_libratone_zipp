@@ -109,5 +109,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "control_unresponsive": {
+      "title": "{name}: speaker control not responding",
+      "description": "**{name}** ({host}) is on the network but hasn't answered on its control port for more than 15 minutes. Its control service has most likely hung: it may still play Spotify, AirPlay or DLNA, but volume, status and favorites don't work, also not in the Libratone app.\n\nSwitch the speaker off and on again (hold the power button). If it doesn't react, unplug it and let it switch off. This notice disappears by itself once the speaker answers again."
+    }
   }
 }

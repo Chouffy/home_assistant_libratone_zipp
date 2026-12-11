@@ -577,3 +577,42 @@ async def test_dhcp_new_speaker_offered(hass: HomeAssistant, fakes) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == {"host": "127.0.0.4", "name": "Zipp1", CONF_SERIAL: ZIPP1, "mac": "c4:67:b5:00:00:01"}
     await hass.async_block_till_done()
+
+
+async def test_hung_control_service_raises_repair_issue(hass: HomeAssistant, fakes) -> None:
+    """Speaker still announces itself (LSSDP) but the control port is silent: repair notice, gone on recovery."""
+    from homeassistant.helpers import issue_registry as ir
+
+    zipp2 = await fakes("127.0.0.2", serial=ZIPP2, name="Zipp2")
+    entry = entry_for("127.0.0.2", "Zipp2", ZIPP2)
+    await setup(hass, entry)
+    await wait_for(lambda: hass.states.get("media_player.zipp2").state == "playing")
+    issue_id = f"control_unresponsive_{entry.entry_id}"
+    reg = ir.async_get(hass)
+    assert reg.async_get_issue(DOMAIN, issue_id) is None
+
+    zipp2.control_enabled = False
+    await wait_for(lambda: hass.states.get("media_player.zipp2").state == "unavailable")
+    await wait_for(lambda: reg.async_get_issue(DOMAIN, issue_id) is not None, timeout=15)
+    issue = reg.async_get_issue(DOMAIN, issue_id)
+    assert issue.translation_key == "control_unresponsive"
+    assert issue.translation_placeholders == {"name": "Zipp2", "host": "127.0.0.2"}
+
+    zipp2.control_enabled = True                       # power cycled
+    await wait_for(lambda: hass.states.get("media_player.zipp2").state == "playing")
+    await wait_for(lambda: reg.async_get_issue(DOMAIN, issue_id) is None)
+
+
+async def test_switched_off_speaker_raises_no_issue(hass: HomeAssistant, fakes) -> None:
+    """Off = no LSSDP either: just unavailable, no repair notice."""
+    from homeassistant.helpers import issue_registry as ir
+
+    zipp2 = await fakes("127.0.0.2", serial=ZIPP2, name="Zipp2")
+    entry = entry_for("127.0.0.2", "Zipp2", ZIPP2)
+    await setup(hass, entry)
+    await wait_for(lambda: hass.states.get("media_player.zipp2").state == "playing")
+    zipp2.control_enabled = False
+    zipp2.lssdp_enabled = False
+    await wait_for(lambda: hass.states.get("media_player.zipp2").state == "unavailable")
+    await asyncio.sleep(5)
+    assert ir.async_get(hass).async_get_issue(DOMAIN, f"control_unresponsive_{entry.entry_id}") is None

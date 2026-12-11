@@ -29,6 +29,8 @@ def fast_timings(monkeypatch):
     monkeypatch.setattr(hub_mod, "POLL_INTERVAL", 0.3)
     monkeypatch.setattr(hub_mod, "SCAN_INTERVAL", 0.5)
     monkeypatch.setattr(speaker_mod, "AVAILABLE_TIMEOUT", 1.5)
+    monkeypatch.setattr(speaker_mod, "HUNG_AFTER", 3.0)
+    monkeypatch.setattr(speaker_mod, "LSSDP_FRESH", 1.5)
     monkeypatch.setattr(integration, "IDENTIFY_TIMEOUT", 3.0)
     # LSSDP search requests only to the fakes on loopback, never a real broadcast into the LAN
     fake_speaker.SEARCH_TARGETS.clear()

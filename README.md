@@ -143,6 +143,13 @@ speaker is missing, the integration then sends a small query (2 UDP packets of ~
 speaker's /24 network on port 7777, once a minute (every 5 minutes after 10 minutes). Only Libratone speakers
 answer. It is not a port scan, but network monitoring may still see it as a scan, which is why it's opt-in.
 
+## Speaker unavailable but still playing
+
+Sometimes a speaker's control service hangs: the speaker stays on the network and still plays Spotify, AirPlay or
+DLNA, but doesn't answer volume, status or favorite commands any more (also not in the Libratone app). After 15
+minutes Home Assistant shows a repair notice for it. Only switching the speaker off and on helps (hold the power
+button; if it doesn't react, unplug it and let it switch off). The notice disappears once the speaker answers again.
+
 ## Favorites from the heart button
 
 `event.<speaker>_favorite_started` fires whenever a favorite starts: chosen with the heart button on the

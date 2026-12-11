@@ -109,5 +109,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "control_unresponsive": {
+      "title": "{name}: høyttalerstyringen svarer ikke",
+      "description": "**{name}** ({host}) er på nettverket, men har ikke svart på styringsporten sin på over 15 minutter. Styringstjenesten har mest sannsynlig hengt seg: Spotify, AirPlay eller DLNA kan fortsatt spille, men volum, status og favoritter fungerer ikke, heller ikke i Libratone-appen.\n\nSlå høyttaleren av og på igjen (hold inne av/på-knappen). Hvis den ikke reagerer, trekk ut strømmen og la den slå seg av. Denne meldingen forsvinner av seg selv når høyttaleren svarer igjen."
+    }
   }
 }

@@ -8,7 +8,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_NAME, EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
 
 from .const import CONF_MAC, CONF_REDISCOVER, CONF_SERIAL, DOMAIN, PLATFORMS
 from python_libratone_zipp import LibratoneHub, LibratoneSpeaker
@@ -120,6 +120,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: LibratoneConfigEntry) ->
             hass.config_entries.async_schedule_reload(entry.entry_id)
 
     entry.async_on_unload(spk.add_listener(_sync_entry))
+
+    issue_id = f"control_unresponsive_{entry.entry_id}"
+
+    @callback
+    def _sync_issue() -> None:
+        """Repair notice while the speaker's control service hangs (it still plays, only a restart helps)."""
+        if spk.control_unresponsive:
+            ir.async_create_issue(
+                hass, DOMAIN, issue_id, is_fixable=False, severity=ir.IssueSeverity.WARNING,
+                translation_key="control_unresponsive",
+                translation_placeholders={"name": spk.display_name, "host": spk.host or "?"},
+            )
+        else:
+            ir.async_delete_issue(hass, DOMAIN, issue_id)
+
+    entry.async_on_unload(spk.add_listener(_sync_issue))
+    entry.async_on_unload(lambda: ir.async_delete_issue(hass, DOMAIN, issue_id))
 
     # the read-only color sensor was replaced by a color select
     ent_reg = er.async_get(hass)

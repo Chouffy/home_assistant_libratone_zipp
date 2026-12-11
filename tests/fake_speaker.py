@@ -37,7 +37,8 @@ class _Proto(asyncio.DatagramProtocol):
         self.fake = fake
 
     def datagram_received(self, data, addr) -> None:
-        self.fake._on_packet(data, addr[0])
+        if self.fake.control_enabled:     # False: control service hung (LSSDP still works)
+            self.fake._on_packet(data, addr[0])
 
 
 # loopback addresses of running fakes; the hub's LSSDP search goes only here in tests (never a real broadcast)
@@ -78,6 +79,7 @@ class FakeSpeaker:
         self.channel = "S"           # LSSDP letter: S stereo / L left / R right
         self.zone = ""
         self.lssdp_queries = 0
+        self.control_enabled = True
         self.lssdp_enabled = True       # False: silent on LSSDP (like a network that drops broadcasts)
         self.mac = "c467b50000" + serial[-2:]   # vendor prefix + fake device part
         self._notify_task: asyncio.Task | None = None

@@ -109,5 +109,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "control_unresponsive": {
+      "title": "{name} : le contrôle de l'enceinte ne répond pas",
+      "description": "**{name}** ({host}) est sur le réseau mais ne répond plus sur son port de contrôle depuis plus de 15 minutes. Son service de contrôle est très probablement bloqué : Spotify, AirPlay ou DLNA peuvent encore fonctionner, mais le volume, l'état et les favoris ne marchent pas, pas non plus dans l'application Libratone.\n\nÉteignez puis rallumez l'enceinte (maintenez le bouton marche/arrêt). Si elle ne réagit pas, débranchez-la et laissez-la s'éteindre. Cet avis disparaît tout seul dès que l'enceinte répond à nouveau."
+    }
   }
 }

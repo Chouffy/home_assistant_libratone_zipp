@@ -109,5 +109,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "control_unresponsive": {
+      "title": "{name}: Lautsprecher-Steuerung antwortet nicht",
+      "description": "**{name}** ({host}) ist im Netzwerk, antwortet aber seit über 15 Minuten nicht auf seinem Steuerungsport. Sein Steuerungsdienst hängt höchstwahrscheinlich: Spotify, AirPlay oder DLNA spielen eventuell noch, aber Lautstärke, Status und Favoriten funktionieren nicht, auch nicht in der Libratone-App.\n\nSchalte den Lautsprecher aus und wieder ein (Ein-/Aus-Taste gedrückt halten). Reagiert er nicht, zieh den Stecker und lass ihn ausgehen. Dieser Hinweis verschwindet von selbst, sobald der Lautsprecher wieder antwortet."
+    }
   }
 }

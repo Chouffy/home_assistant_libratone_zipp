@@ -109,5 +109,11 @@
         }
       }
     }
+  },
+  "issues": {
+    "control_unresponsive": {
+      "title": "{name}: el control del altavoz no responde",
+      "description": "**{name}** ({host}) está en la red, pero no responde en su puerto de control desde hace más de 15 minutos. Lo más probable es que su servicio de control se haya bloqueado: puede que siga reproduciendo Spotify, AirPlay o DLNA, pero el volumen, el estado y los favoritos no funcionan, tampoco en la app de Libratone.\n\nApaga y vuelve a encender el altavoz (mantén pulsado el botón de encendido). Si no reacciona, desenchúfalo y deja que se apague. Este aviso desaparece solo cuando el altavoz vuelve a responder."
+    }
   }
 }
